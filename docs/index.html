@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>違規申請上傳</title>
+<title>違規記點扣分申請上傳</title>
 <style>
   :root { --main:#7a2e2e; --bg:#f7f3f2; --card:#fff; --line:#e2d8d6; --red:#c00000; --ok:#1b7f3b; --text:#222; --muted:#666; }
   * { box-sizing:border-box; }
@@ -43,7 +43,7 @@
 </head>
 <body>
 <header>
-  <h1 id="cSub">違規申請・檔案上傳</h1>
+  <h1 id="cSub">違規記點扣分申請・檔案上傳</h1>
   <p id="cTitle">115學年度桃連區免試入學模擬測驗（第1-4冊）</p>
 </header>
 
@@ -81,7 +81,7 @@
   </div>
 
   <div class="card">
-    <h2>二、上傳違規申請檔案 <span class="req">*</span></h2>
+    <h2>二、上傳違規記點扣分申請檔案 <span class="req">*</span></h2>
     <div class="drop" id="drop">📎 點此選擇檔案，也可把檔案拖曳到這裡<br>
       <span class="note">PDF、Word 或照片，可多個；每個檔案上限 <span id="cMax">10</span> MB</span></div>
     <input type="file" id="file" multiple accept=".pdf,.doc,.docx,.odt,image/*" hidden>
@@ -179,7 +179,7 @@
     const val = id => $(id).value.trim();
     const REQ = { code:'學校代碼', school:'學校名稱', name:'承辦人姓名', title:'承辦人職稱', phone:'聯絡電話' };
     for (const k in REQ) if (!val(k)) { $(k).focus(); return showErr('請填寫' + REQ[k]); }
-    if (!files.length) return showErr('請上傳違規申請檔案（PDF、Word 或照片）');
+    if (!files.length) return showErr('請上傳違規記點扣分申請檔案（PDF、Word 或照片）');
 
     btn.disabled = true; btn.textContent = '上傳中，請稍候…';
     $('msg').className = 'msg';
@@ -206,7 +206,7 @@
       const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       $('app').innerHTML = `
         <div class="card done">
-          <h2>已收到您的違規申請</h2>
+          <h2>已收到您的違規記點扣分申請</h2>
           <div class="receipt">
             <div class="school">${esc(j.code)}　${esc(j.school)}</div>
             <table>
@@ -215,7 +215,7 @@
               <tr><th>收件時間</th><td class="time">${esc(j.time)}</td></tr>
             </table>
           </div>
-          <p class="note">可截圖此畫面，作為已送出違規申請的證明。</p>
+          <p class="note">可截圖此畫面，作為已送出違規記點扣分申請的證明。</p>
           <button class="btn-sm" onclick="location.reload()">再傳一份</button>
         </div>`;
       window.scrollTo({ top: 0 });

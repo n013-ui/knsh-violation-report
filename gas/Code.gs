@@ -1,5 +1,5 @@
 /**
- * 康軒模擬測驗 — 違規申請收件
+ * 康軒模擬測驗 — 違規記點扣分申請收件
  * 115學年度桃連區免試入學模擬測驗（第1-4冊）
  *
  * ・網頁表單（HTML）放在 GitHub Pages：docs/index.html
@@ -14,7 +14,7 @@
 
 const CONFIG = {
   TITLE: '115學年度桃連區免試入學模擬測驗（第1-4冊）',
-  SUBTITLE: '違規申請・檔案上傳',
+  SUBTITLE: '違規記點扣分申請・檔案上傳',
   EXAM_DATE: '2026年12月17、18日',
   FOLDER_NAME: '康軒違規申請_上傳檔案',
   MAX_FILE_MB: 10,
@@ -89,7 +89,7 @@ function submitReport(data) {
   const required = { code: '學校代碼', school: '學校名稱', name: '承辦人姓名', title: '承辦人職稱', phone: '聯絡電話' };
   Object.keys(required).forEach(k => { if (!s(data[k])) throw new Error('請填寫' + required[k]); });
   const files = data.files || [];
-  if (!files.length) throw new Error('請上傳違規申請檔案');
+  if (!files.length) throw new Error('請上傳違規記點扣分申請檔案');
 
   const folder = getFolder_();
   const now = new Date();
