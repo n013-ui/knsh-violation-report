@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>違規申請上傳</title>
+<style>
+  :root { --main:#7a2e2e; --bg:#f7f3f2; --card:#fff; --line:#e2d8d6; --red:#c00000; --ok:#1b7f3b; --text:#222; --muted:#666; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--main); color:#fff; padding:18px 16px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  main { max-width:680px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 12px; font-size:17px; color:var(--main); }
+  label.f { display:block; font-size:14px; margin:10px 0 4px; font-weight:600; }
+  .req { color:var(--red); }
+  input[type=text], input[type=tel], textarea { width:100%; padding:10px; font-size:16px; border:1px solid var(--line); border-radius:6px; font-family:inherit; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  @media (max-width:560px){ .grid{ grid-template-columns:1fr; } }
+  button { font-family:inherit; cursor:pointer; }
+  .btn-sm { background:#fff; border:1px solid var(--main); color:var(--main); border-radius:6px; padding:8px 14px; font-size:14px; }
+  .btn { width:100%; background:var(--main); color:#fff; border:none; border-radius:8px; padding:14px; font-size:18px; font-weight:700; }
+  .btn:disabled { opacity:.5; cursor:wait; }
+  .drop { border:2px dashed var(--line); border-radius:8px; padding:22px 12px; text-align:center; color:var(--muted); cursor:pointer; }
+  .drop.over { border-color:var(--main); background:#f8eceb; }
+  .files { list-style:none; padding:0; margin:10px 0 0; }
+  .files li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:var(--bg); border-radius:6px; margin-top:6px; font-size:14px; word-break:break-all; }
+  .files li button { border:none; background:none; color:var(--red); font-size:20px; flex:none; }
+  .msg { padding:12px; border-radius:8px; margin-bottom:16px; display:none; }
+  .msg.err { display:block; background:#fde8e8; color:var(--red); }
+  .done { text-align:center; padding:32px 16px; }
+  .done h2 { font-size:22px; margin:0 0 16px; }
+  .note { font-size:13px; color:var(--muted); }
+  .receipt { border:2px solid var(--main); border-radius:10px; padding:16px; margin:0 auto 12px; max-width:440px; text-align:left; }
+  .receipt .school { font-size:22px; font-weight:700; color:var(--main); text-align:center; padding-bottom:10px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+  .receipt table { width:100%; border-collapse:collapse; font-size:16px; }
+  .receipt th { width:84px; color:var(--muted); font-weight:400; text-align:left; padding:6px 0; vertical-align:top; }
+  .receipt td { padding:6px 0; font-weight:600; }
+  .receipt td.time { font-size:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="cSub">違規申請・檔案上傳</h1>
+  <p id="cTitle">115學年度桃連區免試入學模擬測驗（第1-4冊）</p>
+</header>
+
+<main id="app">
+  <div id="msg" class="msg"></div>
+
+  <div class="card">
+    <h2>一、基本資料</h2>
+    <div class="grid">
+      <div>
+        <label class="f" for="code">學校代碼 <span class="req">*</span></label>
+        <input type="text" id="code" inputmode="numeric" placeholder="例：888168">
+      </div>
+      <div>
+        <label class="f" for="school">學校名稱 <span class="req">*</span></label>
+        <input type="text" id="school" placeholder="例：新北市康軒國中">
+      </div>
+      <div>
+        <label class="f" for="name">承辦人姓名 <span class="req">*</span></label>
+        <input type="text" id="name" autocomplete="name">
+      </div>
+      <div>
+        <label class="f" for="title">承辦人職稱 <span class="req">*</span></label>
+        <input type="text" id="title" placeholder="例：註冊組長">
+      </div>
+      <div>
+        <label class="f" for="phone">聯絡電話 <span class="req">*</span></label>
+        <input type="tel" id="phone" autocomplete="tel" placeholder="例：02-29189393">
+      </div>
+      <div>
+        <label class="f" for="ext">分機</label>
+        <input type="text" id="ext" inputmode="numeric" placeholder="例：752">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二、上傳違規申請檔案 <span class="req">*</span></h2>
+    <div class="drop" id="drop">📎 點此選擇檔案，也可把檔案拖曳到這裡<br>
+      <span class="note">PDF、Word 或照片，可多個；每個檔案上限 <span id="cMax">10</span> MB</span></div>
+    <input type="file" id="file" multiple accept=".pdf,.doc,.docx,.odt,image/*" hidden>
+    <ul class="files" id="fileList"></ul>
+    <label class="f" for="note">備註</label>
+    <textarea id="note" rows="3" placeholder="其他需要說明的事項（選填）"></textarea>
+  </div>
+
+  <button class="btn" id="submit">送出申請</button>
+</main>
+
+<script>
+  // GAS 部署網址（只負責收件，資料存 Google 試算表、檔案存雲端硬碟）
+  const API = 'https://script.google.com/macros/s/AKfycbyt1Tbq_w9XClsapGsSHHoKZ3E84EF-AQaP2Gtloa6FdhroCzTSNmPcL6CKoymuGIQp/exec';
+  let MAX_MB = 10;
+  let files = [];
+  const OK_EXT = /\.(pdf|docx?|odt|jpe?g|png|heic|gif|webp)$/i;
+
+  fetch(API).then(r => r.json()).then(j => {
+    const c = j.config; MAX_MB = c.MAX_FILE_MB;
+    document.getElementById('cSub').textContent = c.SUBTITLE;
+    document.getElementById('cTitle').textContent = c.TITLE + '｜施測日期：' + c.EXAM_DATE;
+    document.getElementById('cMax').textContent = MAX_MB;
+  }).catch(() => {});
+
+  const $ = id => document.getElementById(id);
+
+  // 記住基本資料
+  ['code','school','name','title','phone','ext'].forEach(id => {
+    const el = $(id);
+    try { el.value = localStorage.getItem('knsh_v_' + id) || ''; } catch (e) {}
+    el.addEventListener('change', () => { try { localStorage.setItem('knsh_v_' + id, el.value); } catch (e) {} });
+  });
+
+  // 檔案
+  const drop = $('drop'), input = $('file');
+  drop.onclick = () => input.click();
+  input.onchange = () => { addFiles(input.files); input.value = ''; };
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
+
+  const isImage = f => /^image\//.test(f.type) && !/heic/i.test(f.type);
+  function addFiles(list) {
+    for (const f of list) {
+      if (!OK_EXT.test(f.name) && !/^image\//.test(f.type)) { showErr(`「${f.name}」不是 PDF、Word 或圖片`); continue; }
+      if (!isImage(f) && f.size > MAX_MB * 1048576) { showErr(`「${f.name}」超過 ${MAX_MB} MB`); continue; }
+      files.push(f);
+    }
+    renderFiles();
+  }
+  function renderFiles() {
+    const ul = $('fileList'); ul.innerHTML = '';
+    files.forEach((f, i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<span></span><button type="button" title="移除">×</button>`;
+      li.querySelector('span').textContent = `${f.name}（${(f.size/1048576).toFixed(1)} MB）`;
+      li.querySelector('button').onclick = () => { files.splice(i, 1); renderFiles(); };
+      ul.appendChild(li);
+    });
+  }
+
+  function readAsBase64(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(r.result.split(',')[1]);
+      r.onerror = rej;
+      r.readAsDataURL(blob);
+    });
+  }
+  // 照片壓縮到長邊 2000px、JPEG
+  function compressImage(file) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, 2000 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(b => resolve(b || file), 'image/jpeg', 0.85);
+        URL.revokeObjectURL(img.src);
+      };
+      img.onerror = () => resolve(file);
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  function showErr(t) {
+    const m = $('msg'); m.className = 'msg err'; m.textContent = t;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('submit').onclick = async () => {
+    const btn = $('submit');
+    const val = id => $(id).value.trim();
+    const REQ = { code:'學校代碼', school:'學校名稱', name:'承辦人姓名', title:'承辦人職稱', phone:'聯絡電話' };
+    for (const k in REQ) if (!val(k)) { $(k).focus(); return showErr('請填寫' + REQ[k]); }
+    if (!files.length) return showErr('請上傳違規申請檔案（PDF、Word 或照片）');
+
+    btn.disabled = true; btn.textContent = '上傳中，請稍候…';
+    $('msg').className = 'msg';
+    try {
+      const payload = [];
+      for (const f of files) {
+        const img = isImage(f);
+        const blob = img ? await compressImage(f) : f;
+        const name = img ? f.name.replace(/\.[^.]+$/, '') + '.jpg' : f.name;
+        if (blob.size > MAX_MB * 1048576) throw new Error(`「${f.name}」超過 ${MAX_MB} MB`);
+        payload.push({ name, type: img ? 'image/jpeg' : (f.type || 'application/octet-stream'), base64: await readAsBase64(blob) });
+      }
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          code: val('code'), school: val('school'), name: val('name'),
+          title: val('title'), phone: val('phone'), ext: val('ext'),
+          note: val('note'), files: payload,
+        }),
+      });
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || '未知錯誤');
+      const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      $('app').innerHTML = `
+        <div class="card done">
+          <h2>已收到您的違規申請</h2>
+          <div class="receipt">
+            <div class="school">${esc(j.code)}　${esc(j.school)}</div>
+            <table>
+              <tr><th>承辦人</th><td>${esc(j.title)}</td></tr>
+              <tr><th>上傳檔案</th><td>${j.files} 個（${esc(j.kinds)}）</td></tr>
+              <tr><th>收件時間</th><td class="time">${esc(j.time)}</td></tr>
+            </table>
+          </div>
+          <p class="note">可截圖此畫面，作為已送出違規申請的證明。</p>
+          <button class="btn-sm" onclick="location.reload()">再傳一份</button>
+        </div>`;
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = '送出申請';
+      showErr('送出失敗：' + (e && e.message ? e.message : e));
+    }
+  };
+</script>
+</body>
+</html>
