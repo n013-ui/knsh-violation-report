@@ -45,6 +45,7 @@ function doPost(e) {
 // ===== 初始化 =====
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ss.setSpreadsheetTimeZone('Asia/Taipei');
   getRecordSheet_(ss);
   getFolder_();
   const def = ss.getSheetByName('工作表1') || ss.getSheetByName('Sheet1');
